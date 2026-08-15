@@ -30,7 +30,9 @@ class Tender(Base):
     )
 
     history: Mapped[list["TenderStatusHistory"]] = relationship(
-        back_populates="tender", cascade="all, delete-orphan", order_by="TenderStatusHistory.changed_at"
+        back_populates="tender",
+        cascade="all, delete-orphan",
+        order_by="TenderStatusHistory.changed_at",
     )
 
 

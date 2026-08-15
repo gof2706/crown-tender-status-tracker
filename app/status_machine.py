@@ -25,9 +25,7 @@ class InvalidTransitionError(Exception):
     def __init__(self, old_status: TenderStatus, new_status: TenderStatus):
         self.old_status = old_status
         self.new_status = new_status
-        super().__init__(
-            f"Переход из «{old_status.value}» в «{new_status.value}» не разрешён"
-        )
+        super().__init__(f"Переход из «{old_status.value}» в «{new_status.value}» не разрешён")
 
 
 def validate_transition(old_status: TenderStatus, new_status: TenderStatus) -> None:
